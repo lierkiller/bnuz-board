@@ -1,0 +1,52 @@
+// BoardApp.rc - 资源
+// 字体和图标跟 VinaUI 模板用同一份（本体的图标字体就是 Font Awesome 6 Free Solid，
+// 从本体 exe 的字符串里能读到 "Font Awesome 6 Free Solid" 这个名字）。
+#include <windows.h>
+#include "BoardResource.h"
+#include "..\\..\\VinaUI\\Resource.h"
+
+/////////////////////////////////////////////////////////////////////////////
+// 图标
+IDI_BOARDAPP            ICON                    "..\\assets\\small.ico"
+
+// 异瞳猫猫挂件 5 帧（内嵌单文件，零外部资源依赖）
+IDR_NEKO_IDLE           RCDATA                  "..\\assets\\neko\\idle.png"
+IDR_NEKO_GRIN           RCDATA                  "..\\assets\\neko\\grin.png"
+IDR_NEKO_EAT            RCDATA                  "..\\assets\\neko\\eat.png"
+IDR_NEKO_WAIT           RCDATA                  "..\\assets\\neko\\wait.png"
+IDR_NEKO_XD             RCDATA                  "..\\assets\\neko\\xd.png"
+
+/////////////////////////////////////////////////////////////////////////////
+// （Segoe UI 自带），零字体依赖、零分发负担。
+// 注意：这里**故意不打包图标字体**。界面上的图标全部用 Unicode 符号
+
+/////////////////////////////////////////////////////////////////////////////
+// 版本信息
+VS_VERSION_INFO VERSIONINFO
+ FILEVERSION 1,0,0,0
+ PRODUCTVERSION 1,0,0,0
+ FILEFLAGSMASK 0x3fL
+ FILEFLAGS 0x0L
+ FILEOS 0x40004L
+ FILETYPE 0x1L
+ FILESUBTYPE 0x0L
+BEGIN
+    BLOCK "StringFileInfo"
+    BEGIN
+        BLOCK "080404b0"
+        BEGIN
+            VALUE "CompanyName",      "PoggetBoard (companion to Pogget)"
+            VALUE "FileDescription",  "BNUZ公告待办"
+            VALUE "FileVersion",      "1.0.0.0"
+            VALUE "InternalName",     "BNUZ公告待办.exe"
+            VALUE "LegalCopyright",   "Companion tool. Pogget (C) CimiMoly / Vilinko."
+            VALUE "OriginalFilename", "BNUZ公告待办.exe"
+            VALUE "ProductName",      "BNUZ公告待办"
+            VALUE "ProductVersion",   "1.0.0.0"
+        END
+    END
+    BLOCK "VarFileInfo"
+    BEGIN
+        VALUE "Translation", 0x804, 1200
+    END
+END

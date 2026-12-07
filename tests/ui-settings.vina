@@ -1,0 +1,15 @@
+PoggetBoardRef{
+ refreshSec : 21600,
+ windowW : 440,
+ windowH : 620,
+ windowX : 500,
+ windowY : 150,
+ lastTab : 1,
+ desktopLayer : true,
+ autoStart : false,
+ accent : "#EB9B91",
+ opacity : 88,
+ edgeHide : true,
+ todoView : 1,
+ showCompleted : false
+}

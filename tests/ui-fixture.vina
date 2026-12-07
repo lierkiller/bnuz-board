@@ -1,0 +1,12 @@
+PoggetBoardDataRef{
+ lastFetchOk : 1793350800,
+ lastFetchTry : 1793350800,
+ lastFetchFailed : false,
+ Todos{
+  Todo_first{ text : "整理课程笔记，准备周末复习", done : false, created : 1793340000, doneAt : 0, dueDate : "2026-10-30", dueMinute : 1380 },
+  Todo_second{ text : "提交实验报告", done : false, created : 1793330000, doneAt : 0, dueDate : "2026-10-29", dueMinute : -1 },
+  Todo_third{ text : "去图书馆借书", done : false, created : 1793320000, doneAt : 0, dueDate : "2026-11-02", dueMinute : -1 },
+  Todo_fourth{ text : "想读的书，慢慢读", done : false, created : 1793310000, doneAt : 0, dueDate : "", dueMinute : -1 },
+  Todo_fifth{ text : "今天也要好好吃饭", done : true, created : 1793300000, doneAt : 1793340000, dueDate : "2026-10-30", dueMinute : -1 }
+ }
+}

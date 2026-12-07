@@ -1,0 +1,32 @@
+# 构建产物
+x64/
+PoggetBoard/x64/
+*.exe
+*.pdb
+*.ilk
+*.obj
+*.tlog
+*.log
+*.user
+*.suo
+.vs/
+
+# 测试运行时数据与临时输出
+tests/bin/
+tests/obj/
+tests/data/
+tests/*-data/
+tests/shot-*/
+tests/restyle-*/
+tests/neko-reg-*/
+tests/live-diag/
+tests/regression-*/
+tests/light-fixture/
+tests/build-*.txt
+tests/*-process.txt
+tests/regression-*.txt
+tests/migration-result.txt
+tests/*.png
+tests/*.csv
+tests/*.json
+shots/

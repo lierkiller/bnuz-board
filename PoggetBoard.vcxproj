@@ -1,0 +1,128 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  PoggetBoard - Pogget 公告栏 & 待办栏 轻量伴侣程序
+  由 VinaApp.vcxproj 模板派生，只改了两处：
+    1. PlatformToolset  v143 -> v145（本机只装了 VS 2026 BuildTools）
+    2. 增加 VinaUI / PoggetCore 头文件搜索路径
+-->
+<Project DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup Label="ProjectConfigurations">
+    <ProjectConfiguration Include="Debug|x64">
+      <Configuration>Debug</Configuration>
+      <Platform>x64</Platform>
+    </ProjectConfiguration>
+    <ProjectConfiguration Include="Release|x64">
+      <Configuration>Release</Configuration>
+      <Platform>x64</Platform>
+    </ProjectConfiguration>
+  </ItemGroup>
+  <PropertyGroup Label="Globals">
+    <VCProjectVersion>16.0</VCProjectVersion>
+    <Keyword>Win32Proj</Keyword>
+    <ProjectGuid>{7a4c1e02-5b3d-4f88-9c61-2ad4e6f70b15}</ProjectGuid>
+    <RootNamespace>PoggetBoard</RootNamespace>
+    <WindowsTargetPlatformVersion>10.0</WindowsTargetPlatformVersion>
+  </PropertyGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.Default.props" />
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|x64'" Label="Configuration">
+    <ConfigurationType>Application</ConfigurationType>
+    <UseDebugLibraries>true</UseDebugLibraries>
+    <PlatformToolset>v145</PlatformToolset>
+    <CharacterSet>Unicode</CharacterSet>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Release|x64'" Label="Configuration">
+    <ConfigurationType>Application</ConfigurationType>
+    <UseDebugLibraries>false</UseDebugLibraries>
+    <PlatformToolset>v145</PlatformToolset>
+    <WholeProgramOptimization>true</WholeProgramOptimization>
+    <CharacterSet>Unicode</CharacterSet>
+  </PropertyGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.props" />
+  <ImportGroup Label="Shared" />
+  <PropertyGroup><TargetName>BNUZ公告待办</TargetName></PropertyGroup>
+  <PropertyGroup Label="UserMacros">
+    <!-- VinaUI / PoggetCore 为只读外部依赖；换位置只改这两行 -->
+    <VinaUIDir>$(SolutionDir)..\VinaUI</VinaUIDir>
+    <PoggetCoreDir>$(SolutionDir)..\PoggetCore</PoggetCoreDir>
+  </PropertyGroup>
+  <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">
+    <ClCompile>
+      <WarningLevel>Level3</WarningLevel>
+      <SDLCheck>true</SDLCheck>
+      <PreprocessorDefinitions>_DEBUG;_WINDOWS;UNICODE;_UNICODE;WIN32_LEAN_AND_MEAN;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <ConformanceMode>false</ConformanceMode>
+      <LanguageStandard>stdcpp20</LanguageStandard>
+      <AdditionalOptions>/utf-8 /wd4828 %(AdditionalOptions)</AdditionalOptions>
+      <AdditionalIncludeDirectories>$(PoggetCoreDir);$(VinaUIDir);$(VinaUIDir)\VertexUI;$(VinaUIDir)\VertexUI\vui.parser;$(VinaUIDir)\tsl;$(PoggetCoreDir)\Storage;$(PoggetCoreDir)\tsl;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <MultiProcessorCompilation>true</MultiProcessorCompilation>
+    </ClCompile>
+    <Link>
+      <SubSystem>Windows</SubSystem>
+      <GenerateDebugInformation>true</GenerateDebugInformation>
+      <AdditionalDependencies>d2d1.lib;dwrite.lib;windowscodecs.lib;winhttp.lib;shlwapi.lib;shell32.lib;ole32.lib;user32.lib;gdi32.lib;msimg32.lib;%(AdditionalDependencies)</AdditionalDependencies>
+    </Link>
+    <Manifest>
+      <EnableDpiAwareness>PerMonitorHighDPIAware</EnableDpiAwareness>
+    </Manifest>
+  </ItemDefinitionGroup>
+  <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Release|x64'">
+    <ClCompile>
+      <WarningLevel>Level3</WarningLevel>
+      <FunctionLevelLinking>true</FunctionLevelLinking>
+      <IntrinsicFunctions>true</IntrinsicFunctions>
+      <SDLCheck>true</SDLCheck>
+      <PreprocessorDefinitions>NDEBUG;_WINDOWS;UNICODE;_UNICODE;WIN32_LEAN_AND_MEAN;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <ConformanceMode>false</ConformanceMode>
+      <LanguageStandard>stdcpp20</LanguageStandard>
+      <AdditionalOptions>/utf-8 /wd4828 %(AdditionalOptions)</AdditionalOptions>
+      <AdditionalIncludeDirectories>$(PoggetCoreDir);$(VinaUIDir);$(VinaUIDir)\VertexUI;$(VinaUIDir)\VertexUI\vui.parser;$(VinaUIDir)\tsl;$(PoggetCoreDir)\Storage;$(PoggetCoreDir)\tsl;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <MultiProcessorCompilation>true</MultiProcessorCompilation>
+    </ClCompile>
+    <Link>
+      <SubSystem>Windows</SubSystem>
+      <EnableCOMDATFolding>true</EnableCOMDATFolding>
+      <OptimizeReferences>true</OptimizeReferences>
+      <GenerateDebugInformation>true</GenerateDebugInformation>
+      <AdditionalDependencies>d2d1.lib;dwrite.lib;windowscodecs.lib;winhttp.lib;shlwapi.lib;shell32.lib;ole32.lib;user32.lib;gdi32.lib;msimg32.lib;%(AdditionalDependencies)</AdditionalDependencies>
+    </Link>
+    <Manifest>
+      <EnableDpiAwareness>PerMonitorHighDPIAware</EnableDpiAwareness>
+    </Manifest>
+  </ItemDefinitionGroup>
+  <ItemGroup>
+    <ClInclude Include="src\BoardPch.hpp" />
+    <ClInclude Include="src\BoardVina.hpp" />
+    <ClInclude Include="src\DesktopLayer.hpp" />
+    <ClInclude Include="src\Theme.hpp" />
+    <ClInclude Include="src\BoardText.hpp" />
+    <ClInclude Include="src\BoardResource.h" />
+    <ClInclude Include="src\BoardModel.hpp" />
+    <ClInclude Include="src\BoardStore.hpp" />
+    <ClInclude Include="src\AnnounceFeed.hpp" />
+    <ClInclude Include="src\BoardControls.hpp" />
+    <ClInclude Include="src\UiAnnounceTab.hpp" />
+    <ClInclude Include="src\UiTodoTab.hpp" />
+    <ClInclude Include="src\BoardWindow.hpp" />
+    <ClInclude Include="src\BoardSchedule.hpp" />
+    <ClInclude Include="src\BoardDock.hpp" />
+    <ClInclude Include="src\BoardDatePicker.hpp" />
+    <ClInclude Include="src\BoardSurface.hpp" />
+    <ClInclude Include="src\BoardHttp.hpp" />
+  </ItemGroup>
+  <ItemGroup>
+    <!-- 不碰 VinaUI 的三个，单独编译 -->
+    <ClCompile Include="src\BoardModel.cpp" />
+    <ClCompile Include="src\BoardStore.cpp" />
+    <ClCompile Include="src\AnnounceFeed.cpp" />
+    <ClCompile Include="src\DesktopLayer.cpp" />
+    <!-- 碰 VinaUI 的全部合并进这一个编译单元（原因见文件头注释） -->
+    <ClCompile Include="src\BoardUi.cpp" />
+  </ItemGroup>
+  <ItemGroup>
+    <ResourceCompile Include="src\BoardApp.rc" />
+  </ItemGroup>
+  <ItemGroup>
+    <Image Include="assets\small.ico" />
+  </ItemGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
+</Project>
